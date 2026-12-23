@@ -7,6 +7,11 @@
 #define ENCODER_ISR
 #endif
 
+// Not every Arduino board package defines this
+#ifndef NOT_AN_INTERRUPT
+#define NOT_AN_INTERRUPT -1
+#endif
+
 rotaryencoder *rotaryencoder::encoders[MAX_ENCODERS] = {};
 
 void ENCODER_ISR rotaryencoder::isr0() { encoders[0]->readEncoderStatus(); }

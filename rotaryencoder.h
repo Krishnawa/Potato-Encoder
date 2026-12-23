@@ -33,7 +33,8 @@ private:
     byte ROTARY_ENC_PIN_A;
     byte ROTARY_ENC_PIN_B;
 
-    // Pin states expected over one click in each direction.
+    // Gray code: only one pin changes at each step, so the order of the states
+    // tells which way the knob is turning. State = (2 * A) + B.
     // Direction     <---- ccw ----  N  ---- cw ---->
     // Index         0  1  2  3      4      5  6  7  8
     byte aState[9] = {3, 2, 0, 1, 3, 2, 0, 1, 3};
